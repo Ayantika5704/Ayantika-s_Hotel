@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm Editorial Cream Parchment Canvas */
+  --color-cream-50: #F7F5EE;
+  --color-cream-100: #EFECE2;
+  --color-cream-200: #E5E1D4;
+  --color-cream-300: #D9D4C5;
+
+  /* Botanical Olive & Sage Accents */
+  --color-olive-50: #F2F4EE;
+  --color-olive-100: #E3E7DB;
+  --color-olive-200: #C8D0B9;
+  --color-olive-400: #8B9679;
+  --color-olive-600: #697558;
+  --color-olive-700: #556146;
+  --color-olive-800: #424C36;
+  --color-olive-900: #2F3726;
+
+  /* Editorial Ink Text */
+  --color-ink-900: #1D201B;
+  --color-ink-700: #33372F;
+  --color-ink-600: #4A4E45;
+  --color-ink-400: #75796E;
+  --color-ink-300: #9C9F95;
+
+  /* Status & Dietary Accents */
+  --color-sage-600: #4D7254;
+  --color-sage-100: #E6EFE7;
+  --color-amber-600: #B57435;
+  --color-amber-100: #F7EBDD;
+  --color-rose-600: #A34D4D;
+  --color-rose-100: #F6E5E5;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Elevation */
+  --shadow-editorial: 0 10px 30px -12px rgba(29, 32, 27, 0.08);
+  --shadow-float: 0 16px 40px -12px rgba(47, 55, 38, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream-50);
+    color: var(--color-ink-900);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+/* Editorial Reusable Utilities */
+@layer components {
+  .field {
+    @apply w-full rounded-xl border border-cream-300 bg-white/80 px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-olive-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-olive-700/15;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-[0.16em] text-ink-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-olive-700 px-5 py-2.5 text-sm font-medium text-cream-50 shadow-sm transition-all duration-200 hover:bg-olive-800 active:scale-[0.99] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-300 bg-white/80 px-5 py-2.5 text-sm font-medium text-ink-900 transition-all duration-200 hover:border-olive-600 hover:bg-cream-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-ink-600 transition-colors hover:bg-cream-200/60 hover:text-ink-900 cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-rose-600/25 bg-rose-100/70 px-4 py-2 text-sm font-medium text-rose-600 transition-colors hover:bg-rose-600 hover:text-white cursor-pointer;
+  }
+
+  .card {
+    @apply rounded-2xl border border-cream-300 bg-white/75 backdrop-blur-xs shadow-[0_10px_30px_-12px_rgba(29,32,27,0.06)];
+  }
+
+  .dietary-pill {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-olive-700/60 px-1.5 text-[10px] font-semibold tracking-wider text-olive-800;
+  }
+
+  .section-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.24em] text-olive-700;
+  }
+
+  .menu-section-heading {
+    @apply flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.26em] text-ink-900;
+  }
+
+  .menu-section-heading::after {
+    content: "";
+    @apply h-px flex-1 bg-cream-300;
+  }
+}
